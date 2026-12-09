@@ -1,8 +1,8 @@
 # PCGenesis Genie
 
-A read-only desktop front end for a school district's PCGenesis financial system. Genie reads the district's finance records with the signed-in Windows account and lets you search and browse them: vendors, claims, checks and wires, purchase orders, receivables, receipts, accounts and journal entries.
+A desktop front end for a school district's PCGenesis financial system. Genie reads the district's finance records with the signed-in Windows account and lets you search and browse them: vendors, claims, checks and wires, purchase orders, receivables, receipts, accounts and journal entries.
 
-Genie never writes to the PCGenesis database. Entries leave as PCGenesis's own import files, which PCGenesis checks and posts itself.
+Today Genie only reads: it does not write to the PCGenesis database. Entries leave as PCGenesis's own import files, which PCGenesis checks and posts itself.
 
 **[Website](https://pcgenesisgenie.drhalto.com/)** · **[Download for Windows](https://github.com/drhalto/pcgenesisgenie/releases/latest)**
 
@@ -14,7 +14,7 @@ This is an early test build. It is not affiliated with or endorsed by the Georgi
 - Purchase orders, claims, checks, wire transfers, journal entries and receipts from the last 24 months, plus anything still open
 - Vendor names, cities, phones and status
 
-It does not read tax numbers, bank account numbers or balances, payroll or personnel. Records stay in memory and are gone when the app closes.
+This version reads finance records only. Records stay in memory and are gone when the app closes.
 
 ## Layout
 

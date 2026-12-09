@@ -2,7 +2,7 @@
 
 - A new app icon: the engraved genie seal.
 
-An early test build of PCGenesis Genie, a read-only desktop front end for PCGenesis.
+An early test build of PCGenesis Genie, a desktop front end for PCGenesis.
 
 **Downloads**
 
@@ -14,7 +14,7 @@ An early test build of PCGenesis Genie, a read-only desktop front end for PCGene
 
 - This build is not code signed. Windows will show "Windows protected your PC"; choose "More info", then "Run anyway".
 - Run it on a PC that already runs PCGenesis, and ask your IT staff first.
-- Genie only reads. It never changes anything in PCGenesis.
+- This version only reads. Nothing in PCGenesis is changed.
 
 **Known limits**
 

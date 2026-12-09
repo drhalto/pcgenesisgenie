@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCGenesis Genie: every vendor, claim and check, one search away</title>
-<meta name="description" content="PCGenesis Genie is a free, open-source desktop app for Georgia school finance offices. It reads your district's PCGenesis records, shows vendors, claims, checks and budgets in one window, and never changes anything.">
+<meta name="description" content="PCGenesis Genie is a free, open-source desktop app for Georgia school finance offices. It reads your district's PCGenesis records and shows vendors, claims, checks and budgets in one window.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f7f5">
 <meta property="og:title" content="PCGenesis Genie">
-<meta property="og:description" content="Every vendor, claim, check and budget in PCGenesis, one search away. Read-only, free and open source.">
+<meta property="og:description" content="Every vendor, claim, check and budget in PCGenesis, one search away. Free and open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pcgenesisgenie.drhalto.com/">
 <meta property="og:image" content="https://pcgenesisgenie.drhalto.com/img/og.png">
@@ -127,24 +127,17 @@ h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.12; text-wrap: balance;
 .figs dd { margin: 2px 0 0; font: 500 24px var(--serif); font-variant-numeric: tabular-nums lining-nums; }
 @media (max-width: 900px) { .row, .row:nth-child(even) { grid-template-columns: 1fr; gap: 24px; } .row:nth-child(even) .copy-col { order: -1; } }
 
-/* wishes */
-.wishes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
-.wishes > div { padding: 28px 30px; }
-.wishes > div + div { border-left: 1px solid var(--line-strong); }
-.wishes h3 { font-size: 22px; }
-.wishes ul { margin: 16px 0 0; padding: 0; list-style: none; }
-.wishes li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.wishes li svg { width: 20px; height: 20px; margin-top: 3px; }
-.granted svg { color: var(--ledger); }
-.denied svg { color: var(--muted); }
+/* reads */
+.reads { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 30px; }
+.reads ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.reads li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.reads li:nth-last-child(-n+2) { border-bottom: 0; }
+.reads li svg { width: 20px; height: 20px; margin-top: 3px; color: var(--ledger); }
+@media (max-width: 760px) { .reads { padding: 6px 20px; } .reads ul { grid-template-columns: 1fr; } .reads li:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
 .facts h3 { font: 600 16px var(--sans); letter-spacing: 0; }
 .facts p { color: var(--muted); font-size: 16px; margin-top: 6px; }
-@media (max-width: 860px) {
-  .wishes { grid-template-columns: 1fr; }
-  .wishes > div + div { border-left: 0; border-top: 1px solid var(--line-strong); }
-  .facts { grid-template-columns: 1fr; gap: 24px; }
-}
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr; gap: 24px; } }
 
 /* install */
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
@@ -168,7 +161,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: cent
 footer p { max-width: 64ch; }
 footer nav { display: flex; gap: 20px; }
 footer a { color: var(--muted); }
-.hero-grid > *, .row > *, .steps > *, .wishes > *, .facts > * { min-width: 0; }
+.hero-grid > *, .row > *, .steps > *, .facts > * { min-width: 0; }
 @media (max-width: 620px) { .wrap { padding: 0 18px; } section, .closing { padding-top: 76px; } }
 </style>
 </head>
@@ -180,7 +173,7 @@ footer a { color: var(--muted); }
     <a class="brand" href="#top"><img src="img/seal.webp" alt="" width="34" height="34">PCGenesis Genie</a>
     <ul>
       <li><a href="#tour">Tour</a></li>
-      <li><a href="#wishes">Read-only</a></li>
+      <li><a href="#reads">What it reads</a></li>
       <li><a href="#install">Install</a></li>
       <li><a href="https://github.com/drhalto/pcgenesisgenie">GitHub</a></li>
     </ul>
@@ -195,7 +188,7 @@ footer a { color: var(--muted); }
         <div>
           <p class="kicker">Free and open source, for Windows</p>
           <h1>Every vendor, claim and check. <em>Your wish, granted.</em></h1>
-          <p class="lede">PCGenesis Genie reads your district's PCGenesis and puts vendors, claims, checks, purchase orders and budgets behind one search box. It only looks. It never changes a thing.</p>
+          <p class="lede">PCGenesis Genie reads your district's PCGenesis and puts vendors, claims, checks, purchase orders and budgets behind one search box. Type a name, a number or an amount.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
@@ -267,34 +260,24 @@ footer a { color: var(--muted); }
     </div>
   </section>
 
-  <section id="wishes">
+  <section id="reads">
     <div class="wrap">
-      <p class="rule">Read-only</p>
-      <h2>This genie grants one kind of wish: looking</h2>
-      <p class="sub">Genie signs in with the Windows account you are already using, the same way PCGenesis does. No separate password, and it can only reach what that account already can.</p>
-      <div class="wishes">
-        <div class="granted">
-          <h3>Wishes granted</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vendors: name, city, phone and status</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accounts with budgets and balances, this fiscal year and the two before</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Purchase orders, claims, checks, wires, journal entries and receipts from the last 24 months, plus anything still open</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Receivables that are open or were opened in that time</span></li>
-          </ul>
-        </div>
-        <div class="denied">
-          <h3>Wishes denied</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Changing, adding or deleting anything in PCGenesis</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Reading tax numbers, vendor bank details, bank account numbers or balances</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Reading payroll or personnel</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Sending your records anywhere, or saving them to disk</span></li>
-          </ul>
-        </div>
+      <p class="rule">What it reads</p>
+      <h2>Ask, and the genie looks it up</h2>
+      <p class="sub">Genie signs in the same way PCGenesis does and reads your finance records. Today it only looks: nothing in PCGenesis is changed.</p>
+      <div class="reads">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vendors: name, city, phone and status</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accounts with budgets and balances, this fiscal year and the two before</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Purchase orders, claims, checks and wires</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Journal entries, receipts and receivables</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The last 24 months, plus anything still open</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Signed in as you, with the Windows account you already use</span></li>
+        </ul>
       </div>
       <div class="facts">
-        <div><h3>Fixed queries</h3><p>Every read is a constant in the source code. Tests check that each one is a single SELECT with a row limit.</p></div>
-        <div><h3>Memory only</h3><p>Records live in memory while Genie is open. Close it and they go back in the lamp.</p></div>
+        <div><h3>Fixed queries</h3><p>Every read is a constant in the source code, checked by tests.</p></div>
+        <div><h3>On your PC</h3><p>Records are held in memory while Genie is open. Close it and they go back in the lamp.</p></div>
         <div><h3>Open source</h3><p>The whole program is on GitHub under the MIT license, so your IT staff can read exactly what it does.</p></div>
       </div>
     </div>
@@ -310,7 +293,7 @@ footer a { color: var(--muted); }
         <li><h3>Run it</h3><p>Windows shows a "Windows protected your PC" notice because Genie is not code signed yet. Choose "More info", then "Run anyway".</p></li>
         <li><h3>Connect and load</h3><p>Press "Connect", then "Load data". Genie finds the PCGenesis database on your network and reads it. A large district can take a minute or two.</p></li>
       </ol>
-      <p class="note"><strong>Ask your IT staff first.</strong> Genie only reads, but your district decides what software may connect to its financial system.</p>
+      <p class="note"><strong>Ask your IT staff first.</strong> Your district decides what software may connect to its financial system.</p>
     </div>
   </section>
 
