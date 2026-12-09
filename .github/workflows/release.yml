@@ -1,0 +1,34 @@
+name: Release
+
+# Pushing a tag like v0.1.0 builds the Windows app and publishes it as a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - run: cargo test -p genie-core
+      - run: npx tauri build
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          $setup = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Copy-Item $setup.FullName out/PCGenesis-Genie-Setup.exe
+          Copy-Item target/release/pcgenesisgenie.exe out/PCGenesis-Genie-Portable.exe
+          Get-ChildItem out/*.exe | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content out/SHA256SUMS.txt
+          gh release create $env:GITHUB_REF_NAME out/PCGenesis-Genie-Setup.exe out/PCGenesis-Genie-Portable.exe out/SHA256SUMS.txt --title "PCGenesis Genie $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md

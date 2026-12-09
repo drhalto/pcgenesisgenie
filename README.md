@@ -4,6 +4,8 @@ A read-only desktop front end for a school district's PCGenesis financial system
 
 Genie never writes to the PCGenesis database. Entries leave as PCGenesis's own import files, which PCGenesis checks and posts itself.
 
+**[Website](https://drhalto.github.io/pcgenesisgenie/)** · **[Download for Windows](https://github.com/drhalto/pcgenesisgenie/releases/latest)**
+
 This is an early test build. It is not affiliated with or endorsed by the Georgia Department of Education.
 
 ## What it reads
@@ -38,3 +40,7 @@ npm run dev
 cargo test -p genie-core
 npx tauri build
 ```
+
+## Release
+
+Pushing a tag such as `v0.1.0` builds the installer and the portable exe on GitHub and publishes them as a release. The site in `site/` is published to GitHub Pages on every push to `main`.
