@@ -416,8 +416,9 @@ pub struct Dataset {
     pub balance_accounts: BTreeMap<u16, &'static str>,
 }
 
-/// Travel accounts that share one budget. Some districts budget travel on the 58000 account
-/// and spend on 58001 to 58009; PCGenesis keeps each account's own figures and adds nothing
+/// Travel accounts that share one budget. The travel object codes are the same everywhere
+/// PCGenesis is used: travel is budgeted on the 58000 account and spent on 58001 to 58009
+/// (mileage, meals, lodging and so on). PCGenesis keeps each account's own figures and adds nothing
 /// up, so the detail accounts show a zero budget and the 58000 account shows nothing spent.
 pub struct Family<'a> {
     /// The 58000 account, when there is one.
@@ -442,8 +443,8 @@ impl Family<'_> {
 }
 
 impl Dataset {
-    /// The travel family an account belongs to. There is one only when the district really
-    /// keeps travel this way: at least one detail account, and no detail account with a
+    /// The travel family an account belongs to. There is one only when the accounts are
+    /// really kept this way: at least one detail account, and no detail account with a
     /// budget of its own.
     pub fn family(&self, account: &Account) -> Option<Family<'_>> {
         let key = account.travel_key()?;

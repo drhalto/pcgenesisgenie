@@ -343,8 +343,8 @@ pub fn sample() -> Dataset {
         }
     }
 
-    // Travel is budgeted on 58000 and spent on the detail accounts, the way some districts
-    // keep it: the detail accounts have no budget of their own.
+    // Travel is budgeted on 58000 and spent on the detail accounts, the way travel is
+    // kept in PCGenesis: the detail accounts have no budget of their own.
     let travel_budget = expense_id(100, 9990, 2210, 58000, 100);
     let travel_part = |object: u32| expense_id(100, 9990, 2210, object, 100);
     for object in [58001u32, 58002, 58003] {
