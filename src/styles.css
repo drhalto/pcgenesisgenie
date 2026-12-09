@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/source-serif-4";
+
+/*
+  Genie's look: a ledger page, not a terminal. Cool paper, dark ink, one ledger green that means
+  "this is settled" (balanced, paid, ready). Amber means "look at this". Debits and credits are
+  told apart by position, never by colour.
+*/
+@theme {
+  --font-sans: "Public Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+
+  --color-paper: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-rail: #e8eeeb;
+  --color-ink: #16252d;
+  --color-muted: #51626a;
+  --color-line: #d5deda;
+  --color-line-strong: #a9b7b2;
+  --color-ledger: #1b6b50;
+  --color-ledger-soft: #e1f0e9;
+  --color-on-ledger: #ffffff;
+  --color-amber: #8a5600;
+  --color-amber-soft: #fbf0d9;
+  --color-field: #ffffff;
+}
+
+@layer base {
+  /* The browser draws the date picker and its calendar button; this keeps them legible in dark. */
+  .date-field {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #121b20;
+      --color-surface: #19252b;
+      --color-rail: #0e161a;
+      --color-ink: #e9efec;
+      --color-muted: #a3b3b0;
+      --color-line: #2b3a41;
+      --color-line-strong: #4b5d64;
+      --color-ledger: #6fcfa8;
+      --color-ledger-soft: #173a30;
+      --color-on-ledger: #0c1a15;
+      --color-amber: #f0c36a;
+      --color-amber-soft: #3a2d12;
+      --color-field: #101a1f;
+    }
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ledger);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@utility money {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility field {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  background: var(--color-field);
+  color: var(--color-ink);
+  &::placeholder {
+    color: var(--color-muted);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-amber);
+    box-shadow: inset 0 0 0 1px var(--color-amber);
+  }
+}

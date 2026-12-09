@@ -1,0 +1,21 @@
+[package]
+name = "genie-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "PCGenesis Genie logic: sample data, search, journal entry checks, the PCGenesis import file, and the read-only connection check"
+
+[features]
+# Lets automated tests sign in to a throwaway SQL Server with a SQL login. Only genie-dev turns
+# this on. The installed app is built on its own (`tauri build`), so it never has it.
+dev-sql-login = []
+# Builds the invented district the tests run on. Only genie-dev can turn this on, for the browser
+# preview. The installed app never has it: with nothing loaded it shows nothing.
+fixture = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiberius = { version = "0.12", default-features = false, features = ["tds73", "native-tls", "winauth", "sql-browser-tokio"] }
+tokio = { version = "1", features = ["rt", "net", "time"] }
+tokio-util = { version = "0.7", features = ["compat"] }

@@ -1,0 +1,11 @@
+[package]
+name = "genie-dev"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Development-only bridge: serves genie-core over HTTP on 127.0.0.1 so the UI can run in a browser. Never bundled with the app."
+
+[dependencies]
+genie-core = { path = "../genie-core", features = ["dev-sql-login", "fixture"] }
+serde_json = "1"
+tiny_http = "0.12"

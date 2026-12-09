@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "genie-ui",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 1420
+    },
+    {
+      "name": "genie-dev",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["run", "-p", "genie-dev"],
+      "port": 1430
+    },
+    {
+      "name": "genie-dev-fixture",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["run", "-p", "genie-dev", "--", "--fixture"],
+      "port": 1430
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+FOR THE AGENT ON THE TEST PC: two follow-up questions
+=====================================================
+9 December 2026. Thank you for "ANSWERS - budget question.txt". The travel
+roll-up and the account number format in this copy of Genie are built from
+it. Same rules as before: read only, change nothing, and write no amounts,
+vendor or employee names, tax numbers or bank details. Save your answers
+beside this file as "ANSWERS - follow-up.txt".
+
+1. Purchase orders
+   The last load read 0 purchase orders. Genie reads FAR.Purchase_Order
+   where PO_Status = 1 or PO_Date is in the last 24 months. This copy's
+   load summary now reports the count of orders under each PO_Status and
+   the newest year, so a fresh load may answer this on its own. If you
+   look yourself: how many rows does FAR.Purchase_Order hold, which
+   PO_Status values appear (counts only), and what is the newest PO_Date
+   year? Does this office enter purchase orders in PCGenesis at all?
+
+2. Receipts tied to a receivable
+   46 receipts are applied to a receivable; Genie matched 41 of them by
+   the receivable's internal id from the same revenue source, and 5 did
+   not match (they show without a receivable). For one or two of the 5:
+   which column on FAR.Receipt points at the receivable, what does it hold
+   (an id, a sequence number, something else), and does the receivable it
+   means belong to a different revenue source or a closed year? Column
+   names and yes/no answers are enough.
+
+3. Still needed from a person in the finance office
+   Which PCGenesis screen or report do they use for "travel budget left",
+   and does it total the 5800x lines under 58000? Please compare one
+   travel family in Genie against it and say whether "left to spend"
+   matches.

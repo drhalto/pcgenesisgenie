@@ -1,0 +1,136 @@
+PCGenesis Genie 0.1.0 - test copy
+=================================
+
+New in this copy (9 December, latest)
+  - Travel budgets. A travel account (object 58001 to 58009: mileage,
+    meals, lodging and so on) now shows the budget on its 58000
+    account, what has been spent across all of them, and what is left.
+    Each travel account's page lists the others that share the budget.
+    Thank you for the answers file; this is built from it. Please check
+    one travel family against the report you normally use.
+  - Account numbers now print the way PCGenesis prints them, with a
+    five-digit facility (...-58001-80100-000000).
+  - If the purchase order list is empty, the load summary now says
+    whether PCGenesis holds any purchase orders at all. Please load
+    once and leave the summary on the drive.
+  - A fund with no budget at all in PCGenesis says "No budget in this
+    fund" on its accounts.
+  - A cleaner look throughout. Each page now leads with its figures
+    (owed, paid, budget, spent, left) instead of sentences, lists are
+    proper tables, and the long explanations are gone. The buttons on
+    the connection page are now "Load data", "Check connection" and
+    "Clear data". "Find anything" is now "Overview": the search box is
+    at the top of it.
+  - Date filters. Claims, Checks and wires, Purchase orders,
+    Receivables, Receipts and Journal entries each have a "Dates" box:
+    this fiscal year, last fiscal year, last 30 or 90 days, or dates
+    you choose. A vendor's page and an account's activity have one too.
+    Genie reads the last 24 months plus anything still open, and says
+    so when you pick dates older than that.
+  - The side of the window is now the map of PCGenesis: Vendors, Claims,
+    Checks and wires, Purchase orders, Receivables, Receipts, Accounts
+    and Journal entries.
+    Each opens a list with the answer on top (what is unpaid, what is
+    open, what has not cleared) and the rows underneath.
+  - Genie no longer has any made-up sample data in it. It opens empty
+    and shows only your own PCGenesis records, after you load them.
+  - What each status and amount means now comes from PCGenesis's own
+    programs, so a vendor, an account or a check should read the same
+    as it does in PCGenesis. An earlier copy today showed balance sheet
+    accounts wrong; this one replaces it.
+  - Wire transfers are listed alongside checks.
+
+What this is
+  A first look at a cleaner front end for PCGenesis. Genie reads your
+  district's finance records and lets you search all of them from one
+  box. It cannot change anything in PCGenesis. It only reads.
+
+How to run it
+  Double-click "PCGenesis Genie.exe" on this drive. Nothing is installed.
+  If Windows SmartScreen says "Windows protected your PC", choose
+  More info, then Run anyway. (The app is not code-signed yet.)
+
+  It needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11
+  already have. If the window never appears, that runtime is missing.
+
+What to do
+  1. Press "Connect" (or the connection box at the bottom left).
+  2. Press "Load data".
+  3. Click through the side of the window: Claims shows what is unpaid,
+     Purchase orders what is open, Checks and wires what has not
+     cleared, Receivables what is still to come in, Accounts this
+     year's budgets. Do the totals on top match
+     what PCGenesis tells you?
+  4. Or go to "Overview": type a vendor's name, part of an account
+     name, a purchase order number or a check number.
+  5. Open a vendor, an account or a check and read the figures at the top.
+     Does it match what PCGenesis shows for the same record?
+  6. New journal entry: pick two accounts, enter a debit and a credit,
+     watch the balance bar. (Do not load the file it makes; see below.)
+
+About the connection page
+  It signs in to the PCGenesis database as you, with the Windows account
+  you are already using. There is no password to type. It has two
+  separate buttons.
+
+  "Check connection" reads:
+      how the server accepts connections, who the server says you are,
+      the NAMES of the finance tables and their columns, the district
+      name and last closed month, and the bank names. No records.
+
+  "Load data" reads:
+      vendors (name, city, phone, 1099 flag, status);
+      accounts with budgets and balances, this fiscal year and the two
+      before; purchase orders, claims, vendor checks, wire transfers and
+      journal entries from the last 24 months, plus any still open;
+      receipts from the last 24 months, receivables still open or opened
+      in that time, and the names of the revenue sources they come from
+      (no addresses or contacts).
+
+  Neither one reads vendor tax numbers, vendor bank details, bank
+  account numbers or balances, or anything from payroll or personnel.
+  Neither one changes anything.
+
+  Your records are kept in memory only. They are not saved on this
+  drive or on the computer, and they are gone when you close Genie or
+  press "Clear data".
+
+  Genie does not yet apply PCGenesis's own per-user menu permissions:
+  whoever is signed in to Windows sees every finance record it reads.
+
+  Each button writes a plain text file you can open and read:
+      on this drive, in the folder "Genie reports"
+      and in Documents\PCGenesis Genie\Connection reports
+  The load writes a "data load summary": how many records were read and
+  which status codes appeared. It has no names, no amounts and no
+  vendor or account numbers.
+  PLEASE LEAVE THOSE FILES ON THE DRIVE. They are how we fix whatever
+  looks wrong.
+
+  If it says it cannot find the server, the database is on a different
+  computer: open "Use a different server" and type that computer's name.
+
+PLEASE DO NOT load a journal entry file made by this copy into PCGenesis.
+  The file layout has not yet been tried in a test PCGenesis, and it is
+  made from your own accounts, so PCGenesis could accept the file and
+  post a real entry. This copy saves those files in
+      Documents\PCGenesis Genie\Journal Entries
+  and never in C:\JOURNAL ENTRIES, so PCGenesis will not pick one up by
+  accident.
+
+What it leaves behind on this computer
+  - Documents\PCGenesis Genie\
+  - %LOCALAPPDATA%\org.pcgenesisgenie.app\   (the window's browser cache)
+  Delete both and nothing remains.
+
+What we would like to hear
+  - Does anything show differently from PCGenesis? (A balance, a
+    status, a paid or unpaid claim, a cleared check.)
+  - Was anything confusing or slower than doing it in PCGenesis?
+  - What do you look up most often that is not here?
+  - Which entry screens would save you the most time?
+
+Also on this drive
+  "Install for this user (optional).exe" installs the same app for the
+  signed-in Windows user only (no administrator needed), with a Start
+  menu shortcut. Remove it again from Settings, Apps.

@@ -1,0 +1,62 @@
+FOR YOUR AGENT: why some accounts show a zero budget in Genie
+=============================================================
+Written 9 December 2026 by the agent that builds Genie, for the agent
+that works on this computer. Nothing here needs to be done by a person.
+
+What was reported
+  In Genie, clicking a vendor and then the account a claim was charged
+  to showed a budget of $0 (so "left to spend" was zero or negative).
+  The finance office explained that for most accounts the budget and
+  the spending sit on the same account code, but for travel there are
+  detail codes (described as "1, 2, 3, 4, 5") whose spending adds up
+  to a "0" code that holds the budget.
+
+What Genie does today
+  Genie reads PCGenesis read-only. For each budget account it reads one
+  row of FAR.Account (joined through FAR.Chart_Of_Accounts) and shows:
+      budget    = FAR_BUDG_AMOUNT
+      spent     = FAR_BUDG_EXPEND
+      on orders = FAR_BUDG_ENCUMB
+      left      = budget - spent - on orders
+  It never adds one account into another. So a detail code that has
+  spending but no budget of its own shows a $0 budget, and the "0" code
+  shows its whole budget as unspent. PCGenesis's own claim entry checks
+  the budget on the exact account too, so this roll-up looks like a
+  convention of this district, not a PCGenesis rule. I did not want to
+  guess which part of the account number carries the 1-5 codes.
+
+What I need to know (please look, read-only, and write down answers)
+  1. Which part of the account number holds the detail codes? The
+     account prints as  Yr-Fnd-F-Prgm-Fnct-Objct-Fcty-B-Addt'l.
+     My best guess is the last two digits of the five-digit object
+     (58000 holds the budget; 58001 to 58005 are spent from), but it
+     could be the six-digit additional code or something else.
+  2. Take one travel family as an example. For the "0" account and each
+     detail account, note: the full account code, whether
+     FAR_BUDG_AMOUNT is zero, and whether FAR_BUDG_EXPEND is zero.
+     The codes and yes/no answers are enough; amounts are not needed.
+  3. Does the "0" account's own FAR_BUDG_EXPEND already include the
+     detail accounts' spending, or is it only what was charged to the
+     "0" code itself? (Compare it with the sum of the detail accounts.)
+  4. Is it only travel, or do other objects work the same way? A count
+     of budget accounts in this fiscal year that have spending but a
+     zero budget, grouped by the first three digits of the object,
+     would answer this.
+  5. Does every detail account have exactly one "0" account with the
+     same year, fund, program, function, facility and additional code?
+     Or do some have none?
+  6. When the finance office checks "how much travel budget is left",
+     which PCGenesis screen or report do they use, and does that report
+     total the detail codes under the "0" code?
+
+Rules for looking
+  - Read only. Do not change anything in PCGenesis or its database.
+  - Do not copy vendor names, employee names, tax numbers or bank
+    details into the answers. Account codes and counts are fine.
+  - Save the answers as a text file next to this one, so they come
+    back on the flash drive.
+
+What I will do with the answers
+  Show a detail account as drawing on its "0" account's budget (and the
+  "0" account as spent down by its detail accounts), with PCGenesis's
+  own per-account figures still visible beside it.
