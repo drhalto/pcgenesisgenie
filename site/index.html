@@ -158,7 +158,8 @@ h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; line-height: 1.
 .why { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; background: linear-gradient(135deg, rgba(111, 224, 176, 0.08), rgba(245, 197, 66, 0.06)); border: 1px solid var(--border-hi); border-radius: 20px; padding: 32px; }
 .why img { width: 100%; max-width: 200px; margin: 0 auto; }
 .why h2 { font-size: 32px; }
-.why ul { margin: 0; padding-left: 20px; color: var(--text-2); display: grid; gap: 8px; }
+.why p { color: var(--text-2); margin: 0 0 22px; max-width: 52ch; }
+.why .kicker { margin: 0 0 10px; color: var(--mint); }
 @media (max-width: 860px) { .why { grid-template-columns: 1fr; padding: 24px; } .why img { max-width: 120px; } }
 
 footer { margin-top: 96px; border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-3); font-size: 14px; }
@@ -180,7 +181,6 @@ footer a { color: var(--text-2); }
       <li><a href="#tour">Tour</a></li>
       <li><a href="#wishes">Read-only</a></li>
       <li><a href="#install">Install</a></li>
-      <li><a href="#status">Status</a></li>
     </ul>
     <a class="gh" href="https://github.com/drhalto/pcgenesisgenie">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -204,7 +204,7 @@ footer a { color: var(--text-2); }
             </a>
             <a class="btn btn-ghost" href="#install">How to install</a>
           </div>
-          <p class="meta"><span>Version 0.1.0, early test build</span><span>Read-only</span><span>MIT license</span></p>
+          <p class="meta"><span>Version 0.1</span><span>Read-only</span><span>MIT license</span></p>
         </div>
         <div class="mascot">
           <div class="genie"><img src="img/genie.webp" width="726" height="1200" alt="The Genie: a grinning green genie in an accountant's eyeshade, rising out of a gold lamp with an open ledger in one hand."></div>
@@ -308,26 +308,25 @@ footer a { color: var(--text-2); }
       <p class="sub">Run it on a PC that already runs PCGenesis.</p>
       <ol class="steps">
         <li><div><h3>Download</h3><p>Get the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">installer</a>, which installs for your Windows user only and needs no administrator rights. Or take the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Portable.exe">portable version</a> that runs from a folder or flash drive.</p></div></li>
-        <li><div><h3>Run it</h3><p>Windows shows a "Windows protected your PC" notice because this test build is not signed yet. Choose "More info", then "Run anyway".</p></div></li>
+        <li><div><h3>Run it</h3><p>Windows shows a "Windows protected your PC" notice because Genie is not code signed yet. Choose "More info", then "Run anyway".</p></div></li>
         <li><div><h3>Connect and load</h3><p>Press "Connect", then "Load data". Genie finds the PCGenesis database on your network and reads it. A large district can take a minute or two.</p></div></li>
       </ol>
       <p class="note"><strong>Ask your IT staff first.</strong> Genie only reads, but your district decides what software may connect to its financial system.</p>
     </div>
   </section>
 
-  <section id="status">
+  <section id="get">
     <div class="wrap">
       <div class="why">
         <img loading="lazy" src="img/genie.webp" width="726" height="1200" alt="">
         <div>
-          <p class="kicker">Where it stands</p>
-          <h2>A young genie, still in training</h2>
-          <ul>
-            <li>It has been tried at one finance office and against a made-up database in the PCGenesis layout. Compare its figures with your own PCGenesis reports before relying on them.</li>
-            <li>PCGenesis's per-user menu permissions are not applied yet. Whoever is signed in to Windows sees every finance record Genie reads.</li>
-            <li>The journal entry screen writes a PCGenesis import file, but that layout has not been proven in a test PCGenesis. Do not load it.</li>
-            <li>Found something wrong? <a href="https://github.com/drhalto/pcgenesisgenie/issues">Open an issue on GitHub</a>. Please leave out real names and amounts.</li>
-          </ul>
+          <p class="kicker">Version 0.1</p>
+          <h2>Fresh out of the lamp</h2>
+          <p>Genie is new and getting better with every office that tries it. Tell us what you wish it did.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">Download for Windows</a>
+            <a class="btn btn-ghost" href="https://github.com/drhalto/pcgenesisgenie/issues">Make a wish on GitHub</a>
+          </div>
         </div>
       </div>
     </div>
