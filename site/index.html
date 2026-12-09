@@ -3,275 +3,333 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCGenesis Genie: search PCGenesis from one window</title>
+<title>PCGenesis Genie: every vendor, claim and check, one search away</title>
 <meta name="description" content="PCGenesis Genie is a free, open-source desktop app for Georgia school finance offices. It reads your district's PCGenesis records, shows vendors, claims, checks and budgets in one window, and never changes anything.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1719">
 <meta property="og:title" content="PCGenesis Genie">
-<meta property="og:description" content="Every vendor, claim, check and budget in PCGenesis, in one window. Read-only, free and open source.">
+<meta property="og:description" content="Every vendor, claim, check and budget in PCGenesis, one search away. Read-only, free and open source.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://pcgenesisgenie.drhalto.com/img/overview-light.webp">
+<meta property="og:url" content="https://pcgenesisgenie.drhalto.com/">
+<meta property="og:image" content="https://pcgenesisgenie.drhalto.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
-  --paper: #f4f7f5; --surface: #ffffff; --rail: #e8eeeb; --ink: #16252d; --muted: #51626a;
-  --line: #d5deda; --line-strong: #a9b7b2; --ledger: #1b6b50; --ledger-soft: #e1f0e9; --on-ledger: #ffffff;
-  --amber: #8a5600; --amber-soft: #fbf0d9; --shadow: 0 24px 48px -24px rgb(22 37 45 / 0.28);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121b20; --surface: #19252b; --rail: #0e161a; --ink: #e9efec; --muted: #a3b3b0;
-    --line: #2b3a41; --line-strong: #4b5d64; --ledger: #6fcfa8; --ledger-soft: #173a30; --on-ledger: #0c1a15;
-    --amber: #f0c36a; --amber-soft: #3a2d12; --shadow: none;
-  }
+  --bg: #0E1719;
+  --surface: #142124;
+  --surface-hi: #1A2B2F;
+  --surface-2: #21363B;
+  --border: #21363B;
+  --border-hi: #34525A;
+  --text: #ECF4F1;
+  --text-2: #B6C8C4;
+  --text-3: #98ACA8;
+  --mint: #6FE0B0;
+  --mint-hi: #93ECC6;
+  --mint-ink: #05241A;
+  --gold: #F5C542;
+  --radius: 14px;
+  --sans: Geist, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Public Sans", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--ledger); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
-p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--mint); text-underline-offset: 3px; }
+a:hover { color: var(--mint-hi); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 6px; }
-.skip:focus { left: 8px; z-index: 10; }
+.skip { position: absolute; left: -999px; top: 12px; background: var(--mint); color: var(--mint-ink); padding: 8px 14px; border-radius: 8px; z-index: 10; font-weight: 600; }
+.skip:focus { left: 16px; }
 
-header.site { border-bottom: 1px solid var(--line); }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: "Source Serif 4", Georgia, serif; font-size: 18px; font-weight: 500; text-decoration: none; }
-.brand svg { width: 24px; height: 24px; }
-nav.top { display: flex; align-items: center; gap: 24px; font-size: 14px; }
-nav.top a { text-decoration: none; color: var(--muted); }
-nav.top a:hover { color: var(--ink); }
-@media (max-width: 640px) { nav.top a.opt { display: none; } }
+/* ---- nav ---- */
+header.site { position: sticky; top: 0; z-index: 5; background: rgba(14, 23, 25, 0.84); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 18px; }
+.brand:hover { color: var(--text); }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav ul a:hover { color: var(--text); }
+.nav .gh { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--border-hi); border-radius: 10px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav .gh:hover { background: var(--surface-hi); color: var(--text); }
+@media (max-width: 760px) { .nav ul { display: none; } .nav .gh { margin-left: auto; } }
 
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid transparent; }
-.btn.primary { background: var(--ledger); color: var(--on-ledger); }
-.btn.primary:hover { filter: brightness(1.08); }
-.btn.quiet { border-color: var(--line-strong); background: var(--surface); }
-.btn.quiet:hover { border-color: var(--ink); }
-.btn.small { height: 36px; padding: 0 14px; font-size: 14px; }
-nav.top a.btn.primary { color: var(--on-ledger); }
+/* ---- hero ---- */
+.hero { position: relative; padding: 72px 0 40px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: -8%; top: -18%; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(111, 224, 176, 0.15), transparent 60%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; left: -16%; bottom: -40%; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 197, 66, 0.08), transparent 62%); pointer-events: none; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--border-hi); border-radius: 999px; color: var(--text-2); font-size: 14px; font-weight: 500; background: var(--surface); }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(111, 224, 176, 0.16); }
+h1 { font-size: clamp(40px, 6vw, 66px); line-height: 1.04; letter-spacing: -0.03em; margin: 20px 0 18px; font-weight: 600; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--mint); }
+.lede { font-size: 20px; color: var(--text-2); max-width: 40ch; margin: 0 0 30px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; }
+.btn-primary { background: var(--mint); color: var(--mint-ink); }
+.btn-primary:hover { background: var(--mint-hi); color: var(--mint-ink); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-hi); }
+.btn-ghost:hover { background: var(--surface-hi); color: var(--text); }
+.btn svg { width: 18px; height: 18px; }
+.meta { margin-top: 22px; color: var(--text-3); font-size: 14px; }
+.meta span + span::before { content: "\00B7"; margin: 0 10px; }
 
-.hero { padding: 72px 0 0; }
-.hero h1 { font-size: clamp(32px, 4.6vw, 52px); max-width: 24ch; }
-.hero .lede { margin-top: 20px; max-width: 56ch; font-size: 18px; color: var(--muted); }
-.hero .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.hero .meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
-.window { margin-top: 56px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
-.hero .window { border-bottom: 0; border-radius: 12px 12px 0 0; }
-.hero { border-bottom: 1px solid var(--line); overflow: hidden; }
-
-section { padding: 88px 0; }
-section + section { border-top: 1px solid var(--line); }
-.eyebrow { font-size: 13px; color: var(--ledger); font-weight: 500; }
-h2 { font-size: clamp(26px, 3.4vw, 36px); margin-top: 8px; max-width: 24ch; }
-.intro { margin-top: 12px; max-width: 60ch; color: var(--muted); }
-
-.tour { display: grid; gap: 72px; margin-top: 56px; }
-.tour article { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 900px) {
-  .tour article { grid-template-columns: 5fr 7fr; gap: 56px; }
-  .tour article:nth-child(even) .copy { order: 2; }
+.mascot { position: relative; justify-self: center; width: min(330px, 100%); }
+.genie { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); animation: float 6s ease-in-out infinite; }
+.genie img { width: 100%; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+.bubble { position: absolute; right: -22%; top: 2%; margin: 0; font: 500 13px/1.35 var(--sans); padding: 8px 12px; border-radius: 12px 12px 12px 4px; background: var(--surface-hi); border: 1px solid var(--border-hi); color: var(--text-2); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); max-width: 20ch; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--surface-hi); border: 1px solid var(--border-hi); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); font: 500 14px var(--mono); color: var(--text); white-space: nowrap; }
+.chip small { font: 500 12px var(--sans); color: var(--text-3); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+.chip.gold i { background: var(--gold); }
+.chip.a { left: -30%; top: 30%; }
+.chip.b { right: -20%; top: 58%; }
+.chip.c { left: -16%; bottom: 12%; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .mascot { width: min(220px, 56%); order: -1; margin-top: 12px; }
+  .bubble { right: -52%; top: 0; }
+  .chip { display: none; }
 }
-.tour h3 { font-size: 24px; }
-.tour p { margin-top: 10px; color: var(--muted); }
-.tour .window { margin-top: 0; }
-.figure-row { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.figure-row div { background: var(--surface); padding: 12px 14px; }
-.figure-row dt { font-size: 12px; color: var(--muted); }
-.figure-row dd { margin: 2px 0 0; font-family: "Source Serif 4", Georgia, serif; font-size: 20px; font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 520px) { .bubble { display: none; } }
 
-.trust { background: var(--rail); }
-.cols { margin-top: 40px; display: grid; gap: 24px; }
-@media (min-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
-.card h3 { font-size: 20px; }
-.card ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.card li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
-.card li svg { width: 18px; height: 18px; margin-top: 3px; }
-.yes svg { color: var(--ledger); }
-.no svg { color: var(--amber); }
-.facts { margin-top: 24px; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-@media (min-width: 800px) { .facts { grid-template-columns: repeat(3, 1fr); } }
-.facts div { background: var(--surface); padding: 20px 24px; }
-.facts h3 { font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; }
-.facts p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+/* ---- screenshots ---- */
+.shot { width: 100%; margin: 0 auto; border: 1px solid var(--border-hi); border-radius: 12px; overflow: hidden; box-shadow: 0 34px 60px rgba(0, 0, 0, 0.55); }
+.shot img { width: 100%; }
+.hero-shot { margin-top: 44px; }
+.caption { text-align: center; color: var(--text-3); font-size: 14px; margin: 16px auto 0; max-width: 70ch; }
 
-.steps { margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 24px; counter-reset: step; }
-@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-.steps li { counter-increment: step; border-top: 2px solid var(--ink); padding-top: 16px; }
-.steps li::before { content: counter(step); font-family: "Source Serif 4", Georgia, serif; font-size: 28px; }
-.steps h3 { font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0; margin-top: 4px; }
-.steps p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.note { margin-top: 32px; background: var(--amber-soft); color: var(--amber); border-radius: 8px; padding: 14px 18px; font-size: 14px; max-width: 76ch; }
-.note strong { font-weight: 600; }
-.status ul { margin: 24px 0 0; padding-left: 20px; max-width: 70ch; color: var(--muted); display: grid; gap: 8px; }
+/* ---- sections ---- */
+section { padding: 96px 0 0; }
+.kicker { color: var(--mint); font: 600 13px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 10px; }
+h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 14px; font-weight: 600; text-wrap: balance; }
+.sub { color: var(--text-2); max-width: 62ch; margin: 0 0 40px; font-size: 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.card p { margin: 0; color: var(--text-2); font-size: 16px; }
 
-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14px; color: var(--muted); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
-footer p { max-width: 60ch; }
+.problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.problems .label { font: 600 12px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+.answer { margin-top: 18px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: var(--radius); border: 1px solid rgba(111, 224, 176, 0.35); background: linear-gradient(90deg, rgba(111, 224, 176, 0.10), rgba(245, 197, 66, 0.06)); color: var(--text); font-weight: 500; }
+.answer img { width: 36px; height: 36px; flex: none; border-radius: 8px; }
+@media (max-width: 860px) { .problems { grid-template-columns: 1fr; } }
+
+.tour { display: grid; gap: 72px; }
+.row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+.row:nth-child(even) { grid-template-columns: 1.2fr 0.8fr; }
+.row h3 { font-size: 26px; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
+.row p { color: var(--text-2); margin: 0 0 12px; }
+.figs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.figs div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.figs dt { font-size: 12px; color: var(--text-3); }
+.figs dd { margin: 2px 0 0; font: 500 18px var(--mono); color: var(--mint); }
+@media (max-width: 900px) { .row, .row:nth-child(even) { grid-template-columns: 1fr; } .row:nth-child(even) .copy-col { order: -1; } }
+
+.wishes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wishes ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.wishes li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--text-2); font-size: 16px; }
+.wishes li svg { width: 20px; height: 20px; margin-top: 3px; }
+.granted svg { color: var(--mint); }
+.denied svg { color: var(--gold); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 860px) { .wishes, .facts { grid-template-columns: 1fr; } }
+
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 22px; max-width: 760px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+.steps li::before { content: counter(step); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--mint-ink); font-weight: 600; }
+.steps h3 { margin: 4px 0 6px; font-size: 18px; font-weight: 600; }
+.steps p { margin: 0; color: var(--text-2); font-size: 16px; }
+.note { color: var(--text-3); font-size: 15px; margin-top: 26px; max-width: 760px; }
+.note strong { color: var(--text-2); font-weight: 600; }
+
+.why { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; background: linear-gradient(135deg, rgba(111, 224, 176, 0.08), rgba(245, 197, 66, 0.06)); border: 1px solid var(--border-hi); border-radius: 20px; padding: 32px; }
+.why img { width: 100%; max-width: 200px; margin: 0 auto; }
+.why h2 { font-size: 32px; }
+.why ul { margin: 0; padding-left: 20px; color: var(--text-2); display: grid; gap: 8px; }
+@media (max-width: 860px) { .why { grid-template-columns: 1fr; padding: 24px; } .why img { max-width: 120px; } }
+
+footer { margin-top: 96px; border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-3); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+footer p { margin: 0; max-width: 64ch; }
 footer nav { display: flex; gap: 20px; }
+footer a { color: var(--text-2); }
+.hero-grid > *, .problems > *, .row > *, .steps li > *, .wishes > *, .facts > * { min-width: 0; }
+@media (max-width: 620px) { .wrap { padding: 0 16px; } section { padding-top: 72px; } }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="PCGenesis Genie, home">
-      <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1b6b50"/><rect x="224" y="456" width="576" height="112" rx="56" fill="#f4f7f5"/><rect x="484" y="344" width="56" height="336" rx="28" fill="#16252d"/></svg>
-      PCGenesis Genie
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="32" height="32">PCGenesis Genie</a>
+    <ul>
+      <li><a href="#tour">Tour</a></li>
+      <li><a href="#wishes">Read-only</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#status">Status</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/drhalto/pcgenesisgenie">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
     </a>
-    <nav class="top" aria-label="Site">
-      <a class="opt" href="#tour">What it shows</a>
-      <a class="opt" href="#read-only">Read-only</a>
-      <a href="https://github.com/drhalto/pcgenesisgenie">GitHub</a>
-      <a class="btn primary small" href="#install">Download</a>
-    </nav>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
   <div class="hero">
     <div class="wrap">
-      <h1>Every vendor, claim, check and budget in PCGenesis, in one window</h1>
-      <p class="lede">PCGenesis Genie is a free desktop app for Georgia school finance offices. It reads your district's PCGenesis records so you can search and browse them, and it never changes anything.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">Download for Windows</a>
-        <a class="btn quiet" href="https://github.com/drhalto/pcgenesisgenie">View the source</a>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Free and open source &middot; Windows 10 &amp; 11</span>
+          <h1>Every vendor, claim and check. <em>Your wish, granted.</em></h1>
+          <p class="lede">PCGenesis Genie reads your district's PCGenesis and puts vendors, claims, checks, purchase orders and budgets behind one search box. It only looks. It never changes a thing.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost" href="#install">How to install</a>
+          </div>
+          <p class="meta"><span>Version 0.1.0, early test build</span><span>Read-only</span><span>MIT license</span></p>
+        </div>
+        <div class="mascot">
+          <div class="genie"><img src="img/genie.webp" width="726" height="1200" alt="The Genie: a grinning green genie in an accountant's eyeshade, rising out of a gold lamp with an open ledger in one hand."></div>
+          <p class="bubble">No three-wish limit. Search as much as you like.</p>
+          <span class="chip a" aria-hidden="true"><i></i>$49,915.50 <small>unpaid</small></span>
+          <span class="chip gold b" aria-hidden="true"><i></i>PO 270122</span>
+          <span class="chip c" aria-hidden="true"><i></i>$13,800 <small>left</small></span>
+        </div>
       </div>
-      <p class="meta">Version 0.1.0, early test build. Windows 10 and 11. Free and open source.</p>
-      <div class="window">
-        <picture>
-          <source srcset="img/overview-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/overview-light.webp" width="2640" height="1760" alt="Genie's overview: a search box, then unpaid claims, open purchase orders, payments not cleared and receipts not deposited as four figures, with the latest journal entries below. The data shown is made up.">
-        </picture>
+      <div class="shot hero-shot">
+        <img src="img/overview-dark.webp" width="2640" height="1760" alt="Genie's overview: a search box, then unpaid claims, open purchase orders, payments not cleared and receipts not deposited as four figures, with the latest journal entries below.">
       </div>
+      <p class="caption">Made-up district. Every screenshot on this page uses invented data.</p>
     </div>
   </div>
 
+  <section id="problem">
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <h2>"Did we ever pay that invoice?"</h2>
+      <p class="sub">The answer is in PCGenesis. Getting to it is the slow part.</p>
+      <div class="problems">
+        <div class="card"><p class="label">Menus</p><h3>A screen for every question</h3><p>Vendor on one menu, the claim on another, the check on a third. One simple question means a tour.</p></div>
+        <div class="card"><p class="label">Travel</p><h3>Budgets you add up by hand</h3><p>The travel budget sits on object 58000 while mileage, meals and lodging are spent on their own accounts.</p></div>
+        <div class="card"><p class="label">Reports</p><h3>A whole report for one number</h3><p>Run it, wait, scroll to the line you wanted. Then do it again for the next vendor.</p></div>
+      </div>
+      <div class="answer"><img src="img/icon-192.png" alt="" width="36" height="36">Genie answers all three from one window. Type a name, a number or an amount.</div>
+    </div>
+  </section>
+
   <section id="tour">
     <div class="wrap">
-      <p class="eyebrow">What it shows</p>
+      <p class="kicker">The tour</p>
       <h2>The answer first, the rows underneath</h2>
-      <p class="intro">Each page opens with the figures you came for. Every screenshot here uses a made-up district.</p>
-
+      <p class="sub">Each page opens with the figures you came for, then shows where they came from.</p>
       <div class="tour">
-        <article>
-          <div class="copy">
+        <div class="row">
+          <div class="copy-col">
             <h3>A vendor on one page</h3>
-            <p>What is owed, what has been paid, open orders and the last payment, then every claim with the account it was charged to and the check that paid it.</p>
-            <dl class="figure-row">
-              <div><dt>Owed</dt><dd>$2,772.00</dd></div>
-              <div><dt>Paid</dt><dd>$5,488.00</dd></div>
-            </dl>
+            <p>What is owed, what has been paid, open orders and the last payment. Below that, every claim with the account it was charged to and the check that paid it.</p>
+            <dl class="figs"><div><dt>Owed</dt><dd>$2,772.00</dd></div><div><dt>Paid</dt><dd>$5,488.00</dd></div></dl>
           </div>
-          <div class="window">
-            <picture>
-              <source srcset="img/vendor-dark.webp" media="(prefers-color-scheme: dark)">
-              <img loading="lazy" src="img/vendor-light.webp" width="2640" height="1760" alt="A vendor page showing owed, paid, open orders and last paid, with a table of the vendor's claims and the checks that paid them.">
-            </picture>
-          </div>
-        </article>
-
-        <article>
-          <div class="copy">
+          <div class="shot"><img loading="lazy" src="img/vendor-dark.webp" width="2640" height="1760" alt="A vendor page showing owed, paid, open orders and last paid, with a table of the vendor's claims and the checks that paid them."></div>
+        </div>
+        <div class="row">
+          <div class="shot"><img loading="lazy" src="img/travel-dark.webp" width="2640" height="1760" alt="A lodging account showing the shared travel budget, spending across all travel accounts and what is left, with the accounts that share the budget listed below."></div>
+          <div class="copy-col">
             <h3>Travel budgets that add up</h3>
-            <p>PCGenesis keeps the travel budget on object 58000 and the spending on mileage, meals and lodging. Genie puts them together, so a travel account shows its real budget and what is left.</p>
-            <dl class="figure-row">
-              <div><dt>Travel budget</dt><dd>$15,000</dd></div>
-              <div><dt>Left to spend</dt><dd>$13,800</dd></div>
-            </dl>
+            <p>Genie puts the 58000 budget line together with the mileage, meals and lodging accounts that spend it, so a travel account shows its real budget and what is left.</p>
+            <dl class="figs"><div><dt>Travel budget</dt><dd>$15,000</dd></div><div><dt>Left to spend</dt><dd>$13,800</dd></div></dl>
           </div>
-          <div class="window">
-            <picture>
-              <source srcset="img/travel-dark.webp" media="(prefers-color-scheme: dark)">
-              <img loading="lazy" src="img/travel-light.webp" width="2640" height="1760" alt="A lodging account showing the shared travel budget, spending across all travel accounts and what is left, with the accounts that share the budget listed below.">
-            </picture>
-          </div>
-        </article>
-
-        <article>
-          <div class="copy">
+        </div>
+        <div class="row">
+          <div class="copy-col">
             <h3>Lists you can narrow</h3>
-            <p>Claims, checks and wires, purchase orders, receivables, receipts and journal entries. Filter by status, search within the list, or pick a date range such as this fiscal year or the last 30 days.</p>
+            <p>Claims, checks and wires, purchase orders, receivables, receipts and journal entries. Filter by status, search inside the list, or pick a date range like this fiscal year or the last 30 days.</p>
           </div>
-          <div class="window">
-            <picture>
-              <source srcset="img/claims-dark.webp" media="(prefers-color-scheme: dark)">
-              <img loading="lazy" src="img/claims-light.webp" width="2640" height="1760" alt="The claims list filtered to unpaid claims, with tabs for unpaid, paid, cancelled and all, a search box, a date filter and a sort control.">
-            </picture>
-          </div>
-        </article>
+          <div class="shot"><img loading="lazy" src="img/claims-dark.webp" width="2640" height="1760" alt="The claims list filtered to unpaid claims, with tabs for unpaid, paid, cancelled and all, a search box, a date filter and a sort control."></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="read-only" class="trust">
+  <section id="wishes">
     <div class="wrap">
-      <p class="eyebrow">Read-only</p>
-      <h2>It cannot change PCGenesis</h2>
-      <p class="intro">Genie signs in with the Windows account you are already using, the same way PCGenesis does. There is no separate password, and it can only reach what that account can already reach.</p>
-
-      <div class="cols">
-        <div class="card yes">
-          <h3>What it reads</h3>
+      <p class="kicker">Read-only</p>
+      <h2>This genie grants one kind of wish: looking</h2>
+      <p class="sub">Genie signs in with the Windows account you are already using, the same way PCGenesis does. No separate password, and it can only reach what that account already can.</p>
+      <div class="wishes">
+        <div class="card granted">
+          <h3>Wishes granted</h3>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vendors: name, city, phone and status</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accounts with budgets and balances, this fiscal year and the two before</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Purchase orders, claims, checks, wire transfers, journal entries and receipts from the last 24 months, plus anything still open</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Receivables that are open or were opened in that time</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vendors: name, city, phone and status</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accounts with budgets and balances, this fiscal year and the two before</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Purchase orders, claims, checks, wires, journal entries and receipts from the last 24 months, plus anything still open</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Receivables that are open or were opened in that time</span></li>
           </ul>
         </div>
-        <div class="card no">
-          <h3>What it never does</h3>
+        <div class="card denied">
+          <h3>Wishes denied</h3>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><span>Change, add or delete anything in PCGenesis</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><span>Read tax numbers, vendor bank details, bank account numbers or balances</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><span>Read payroll or personnel</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><span>Send your records anywhere, or save them to disk</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Changing, adding or deleting anything in PCGenesis</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Reading tax numbers, vendor bank details, bank account numbers or balances</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Reading payroll or personnel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Sending your records anywhere, or saving them to disk</span></li>
           </ul>
         </div>
       </div>
-
       <div class="facts">
-        <div><h3>Fixed queries</h3><p>Every read is a constant in the source code. Tests check that each one is a single SELECT with a row limit.</p></div>
-        <div><h3>Memory only</h3><p>Records live in memory while Genie is open. Close it and they are gone.</p></div>
-        <div><h3>Open source</h3><p>The whole program is on GitHub under the MIT license, so your IT staff can read exactly what it does.</p></div>
+        <div class="card"><h3>Fixed queries</h3><p>Every read is a constant in the source code. Tests check that each one is a single SELECT with a row limit.</p></div>
+        <div class="card"><h3>Memory only</h3><p>Records live in memory while Genie is open. Close it and they go back in the lamp.</p></div>
+        <div class="card"><h3>Open source</h3><p>The whole program is on GitHub under the MIT license, so your IT staff can read exactly what it does.</p></div>
       </div>
     </div>
   </section>
 
   <section id="install">
     <div class="wrap">
-      <p class="eyebrow">Install</p>
-      <h2>Three steps on a PC that already runs PCGenesis</h2>
+      <p class="kicker">Install</p>
+      <h2>Three steps, no lamp rubbing</h2>
+      <p class="sub">Run it on a PC that already runs PCGenesis.</p>
       <ol class="steps">
-        <li><h3>Download</h3><p>Get the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">installer</a>, which installs for your Windows user only and needs no administrator rights, or the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Portable.exe">portable version</a> that runs from a folder or flash drive.</p></li>
-        <li><h3>Run it</h3><p>Windows will show a "Windows protected your PC" notice because this test build is not signed yet. Choose "More info", then "Run anyway".</p></li>
-        <li><h3>Connect and load</h3><p>Press "Connect", then "Load data". Genie finds the PCGenesis database on your network and reads it. A large district can take a minute or two.</p></li>
+        <li><div><h3>Download</h3><p>Get the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Setup.exe">installer</a>, which installs for your Windows user only and needs no administrator rights. Or take the <a href="https://github.com/drhalto/pcgenesisgenie/releases/latest/download/PCGenesis-Genie-Portable.exe">portable version</a> that runs from a folder or flash drive.</p></div></li>
+        <li><div><h3>Run it</h3><p>Windows shows a "Windows protected your PC" notice because this test build is not signed yet. Choose "More info", then "Run anyway".</p></div></li>
+        <li><div><h3>Connect and load</h3><p>Press "Connect", then "Load data". Genie finds the PCGenesis database on your network and reads it. A large district can take a minute or two.</p></div></li>
       </ol>
       <p class="note"><strong>Ask your IT staff first.</strong> Genie only reads, but your district decides what software may connect to its financial system.</p>
     </div>
   </section>
 
-  <section class="status">
+  <section id="status">
     <div class="wrap">
-      <p class="eyebrow">Where it stands</p>
-      <h2>An early test build</h2>
-      <ul>
-        <li>It has been tried at one finance office and against a made-up database in the PCGenesis layout. Compare its figures with your own PCGenesis reports before relying on them.</li>
-        <li>PCGenesis's per-user menu permissions are not applied yet. Whoever is signed in to Windows sees every finance record Genie reads.</li>
-        <li>The journal entry screen writes a PCGenesis import file, but that file layout has not been proven in a test PCGenesis. Do not load it.</li>
-        <li>Found something wrong? <a href="https://github.com/drhalto/pcgenesisgenie/issues">Open an issue on GitHub</a>. Please leave out real names and amounts.</li>
-      </ul>
+      <div class="why">
+        <img loading="lazy" src="img/genie.webp" width="726" height="1200" alt="">
+        <div>
+          <p class="kicker">Where it stands</p>
+          <h2>A young genie, still in training</h2>
+          <ul>
+            <li>It has been tried at one finance office and against a made-up database in the PCGenesis layout. Compare its figures with your own PCGenesis reports before relying on them.</li>
+            <li>PCGenesis's per-user menu permissions are not applied yet. Whoever is signed in to Windows sees every finance record Genie reads.</li>
+            <li>The journal entry screen writes a PCGenesis import file, but that layout has not been proven in a test PCGenesis. Do not load it.</li>
+            <li>Found something wrong? <a href="https://github.com/drhalto/pcgenesisgenie/issues">Open an issue on GitHub</a>. Please leave out real names and amounts.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </main>
