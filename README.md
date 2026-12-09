@@ -4,7 +4,7 @@ A read-only desktop front end for a school district's PCGenesis financial system
 
 Genie never writes to the PCGenesis database. Entries leave as PCGenesis's own import files, which PCGenesis checks and posts itself.
 
-**[Website](https://drhalto.github.io/pcgenesisgenie/)** · **[Download for Windows](https://github.com/drhalto/pcgenesisgenie/releases/latest)**
+**[Website](https://pcgenesisgenie.drhalto.com/)** · **[Download for Windows](https://github.com/drhalto/pcgenesisgenie/releases/latest)**
 
 This is an early test build. It is not affiliated with or endorsed by the Georgia Department of Education.
 
