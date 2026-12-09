@@ -1265,7 +1265,7 @@ dependencies = [
 
 [[package]]
 name = "genie-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1276,7 +1276,7 @@ dependencies = [
 
 [[package]]
 name = "genie-dev"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "genie-core",
  "serde_json",
@@ -2618,7 +2618,7 @@ dependencies = [
 
 [[package]]
 name = "pcgenesisgenie"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "genie-core",
  "serde",

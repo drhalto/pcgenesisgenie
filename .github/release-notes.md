@@ -1,3 +1,7 @@
+**New in 0.1.1**
+
+- A new app icon: the engraved genie seal.
+
 An early test build of PCGenesis Genie, a read-only desktop front end for PCGenesis.
 
 **Downloads**
